@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>何伍泽鑫 — 大模型自动评测｜作品集</title>
+<meta name="description" content="沉浸式媒体技术硕士，兼具大模型工程能力与视觉审美实践。面向ToB图片/视频生成模型自动评测方向。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="何伍泽鑫 — 大模型自动评测作品集">
+<meta property="og:description" content="技术背景 + 视觉感知，面向ToB图片/视频生成大模型自动评测。">
+<meta property="og:image" content="assets/og-cover.jpg">
+<meta name="theme-color" content="#0d0f11">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:        #0d0f11;
+  --ink-raised: #15181b;
+  --ink-deep:   #07090a;
+  --bone:       #e8e6e1;
+  --mute:       #82898f;
+  --line:       rgba(232,230,225,.12);
+  --line-strong:rgba(232,230,225,.28);
+  --accent:     #c8a96e;
+
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --display: "Archivo", var(--sans);
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", Menlo,
+          Consolas, "Liberation Mono", monospace;
+
+  --gut: clamp(1.25rem, 5vw, 4.5rem);
+  --band-y: clamp(4rem, 9vw, 7rem);
+  --maxw: 1280px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--ink); color:var(--bone);
+  font-family:var(--sans); font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body.is-locked{ overflow:hidden; }
+img,video{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible{ outline:2px solid var(--bone); outline-offset:3px; border-radius:2px; }
+::selection{ background:var(--accent); color:var(--ink); }
+
+.eyebrow{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--mute); margin:0;
+}
+.meta{ font-family:var(--mono); font-size:.7rem; letter-spacing:.09em; color:var(--mute); }
+.band{ padding:var(--band-y) var(--gut); max-width:var(--maxw); margin-inline:auto; }
+.band-title{
+  font-family:var(--display); font-variation-settings:'wdth' 108;
+  font-weight:700; font-size:clamp(1.5rem,3.2vw,2.2rem);
+  letter-spacing:-.02em; line-height:1.1; margin:.4rem 0 0;
+}
+
+/* 顶栏 */
+.topbar{
+  position:fixed; inset:0 0 auto; z-index:60;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding:.85rem var(--gut);
+  background:rgba(13,15,17,.75); backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid transparent; transition:border-color .3s var(--ease);
+}
+.topbar.stuck{ border-bottom-color:var(--line); }
+.brand{
+  font-family:var(--display); font-variation-settings:'wdth' 100;
+  font-weight:700; font-size:.95rem; letter-spacing:.01em; white-space:nowrap;
+}
+.brand span{ color:var(--mute); font-weight:400; }
+.nav{ display:flex; gap:clamp(1rem,2.5vw,2rem); align-items:center; }
+.nav a{
+  position:relative; font-size:.82rem; color:var(--mute);
+  padding-block:.3rem; transition:color .25s var(--ease); white-space:nowrap;
+}
+.nav a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:100%;
+  background:var(--bone); transform:scaleX(0); transform-origin:left;
+  transition:transform .38s var(--ease);
+}
+.nav a:hover, .nav a.active{ color:var(--bone); }
+.nav a.active::after, .nav a:hover::after{ transform:scaleX(1); }
+
+/* ═══════════════════════════════════════════════════════════════
+   首屏：左文右图
+   ═══════════════════════════════════════════════════════════════ */
+.hero{
+  padding:clamp(6rem,14vh,8.5rem) var(--gut) 0;
+  max-width:var(--maxw); margin-inline:auto;
+  display:grid; grid-template-columns:1fr auto; gap:clamp(2rem,5vw,4rem);
+  align-items:center; min-height:clamp(480px,70vh,680px);
+}
+@media (max-width:820px){
+  .hero{ grid-template-columns:1fr; gap:2rem; min-height:auto; padding-bottom:2rem; }
+}
+.hero__text{ min-width:0; max-width:56ch; }
+.hero__role{ color:var(--accent); }
+.hero__name{
+  margin:.9rem 0 0; font-weight:700; line-height:.94; letter-spacing:-.035em;
+  font-size:clamp(2.5rem,8vw,5rem);
+}
+.hero__latin{
+  display:flex; align-items:center; gap:1rem; margin-top:1rem;
+  font-family:var(--display); font-variation-settings:'wdth' 118;
+  font-weight:500; font-size:clamp(.72rem,1.2vw,.95rem);
+  letter-spacing:.3em; text-transform:uppercase; color:var(--mute);
+}
+.hero__latin::after{ content:''; flex:1; height:1px; background:var(--line); max-width:100px; }
+.hero__tagline{
+  margin:1.4rem 0 0; font-size:clamp(.9rem,1.25vw,1.02rem);
+  line-height:1.85; color:#bfbdb8;
+}
+.hero__tagline strong{ color:var(--bone); font-weight:600; }
+.hero__facts{
+  display:flex; flex-wrap:wrap; gap:.5rem 2rem; margin-top:1.6rem;
+}
+.hero__fact{ display:flex; gap:.5rem; align-items:baseline; }
+.hero__fact b{ font-weight:400; color:var(--bone); font-size:.82rem; }
+.hero__fact .meta{ opacity:.75; }
+
+/* 首屏照片：艺术处理 */
+.hero__photo-link{
+  display:block; position:relative; width:clamp(180px,24vw,300px);
+  flex-shrink:0; transition:transform .4s var(--ease);
+}
+.hero__photo-link:hover{ transform:translateY(-4px); }
+@media (max-width:820px){
+  .hero__photo-link{ width:clamp(160px,45vw,240px); margin:0 auto; }
+}
+.hero__photo{
+  position:relative; width:100%; aspect-ratio:3/4; overflow:hidden;
+  clip-path:polygon(0 0, 100% 0, 100% 86%, 88% 100%, 0 100%);
+  border:1px solid var(--line);
+  background:var(--ink-raised);
+}
+.hero__photo img{
+  width:100%; height:100%; object-fit:cover;
+  filter:saturate(.9) contrast(1.03);
+  transition:filter .5s var(--ease);
+}
+.hero__photo-link:hover .hero__photo img{ filter:saturate(1) contrast(1.05); }
+/* 渐变遮罩 */
+.hero__photo::after{
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(to top, rgba(13,15,17,.6) 0%, transparent 40%),
+    linear-gradient(135deg, transparent 55%, rgba(13,15,17,.35) 100%);
+  pointer-events:none;
+}
+.hero__photo-tag{
+  position:absolute; bottom:.7rem; left:.8rem; z-index:2;
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.15em;
+  color:var(--bone); text-transform:uppercase; opacity:.65;
+}
+.hero__photo-deco{
+  position:absolute; top:-10px; right:-10px; width:50px; height:50px;
+  border-top:1px solid var(--accent); border-right:1px solid var(--accent);
+  opacity:.35; pointer-events:none;
+}
+.hero__photo-hint{
+  position:absolute; bottom:-1.6rem; left:0; right:0; text-align:center;
+  font-family:var(--mono); font-size:.55rem; letter-spacing:.12em;
+  color:var(--mute); text-transform:uppercase; opacity:.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   滚动条（作品速览）
+   ═══════════════════════════════════════════════════════════════ */
+.strip{
+  position:relative; border-block:1px solid var(--line);
+  overflow:hidden; background:var(--ink-deep);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  margin-top:clamp(1.5rem,4vw,3rem);
+}
+.strip__track{
+  display:flex; width:max-content;
+  animation:drift 50s linear infinite;
+}
+.strip:hover .strip__track{ animation-play-state:paused; }
+@keyframes drift{ from{ transform:translate3d(0,0,0);} to{ transform:translate3d(-50%,0,0);} }
+.strip__frame{
+  position:relative; display:block; flex:0 0 auto;
+  width:clamp(100px,13vw,165px); aspect-ratio:3/2;
+  border-right:1px solid var(--line); overflow:hidden;
+  filter:grayscale(1) brightness(.65); opacity:.75;
+  transition:filter .5s var(--ease), opacity .5s var(--ease);
+  cursor:pointer;
+}
+.strip__frame:hover, .strip__frame:focus-visible{ filter:none; opacity:1; }
+.strip__frame img{ width:100%; height:100%; object-fit:cover; }
+.strip__no{
+  position:absolute; left:.4rem; bottom:.3rem; z-index:2;
+  font-family:var(--mono); font-size:.55rem; letter-spacing:.1em;
+  color:var(--bone); text-shadow:0 1px 4px rgba(0,0,0,.9);
+}
+.strip__hint{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.5rem var(--gut); max-width:var(--maxw); margin-inline:auto;
+}
+.scrollcue{ display:flex; align-items:center; gap:.5rem; }
+.scrollcue i{
+  display:block; width:1px; height:14px; background:var(--line-strong);
+  animation:cue 2.4s var(--ease) infinite;
+}
+@keyframes cue{ 0%,100%{ transform:scaleY(.4); opacity:.4 } 50%{ transform:scaleY(1); opacity:1 } }
+
+/* 分隔线 */
+.divider{
+  max-width:var(--maxw); margin:0 auto; height:1px;
+  background:var(--line); border:0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   美术创作版块：不对称网格
+   ═══════════════════════════════════════════════════════════════ */
+.art-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:clamp(.7rem,1.5vw,1.1rem);
+  margin-top:2rem;
+}
+@media (max-width:760px){
+  .art-grid{ grid-template-columns:1fr; grid-template-rows:auto; }
+  .art-item--featured{ grid-row:auto; aspect-ratio:3/4; }
+  .art-item--video{ aspect-ratio:16/10; }
+  .art-item--small{ aspect-ratio:1; }
+}
+.art-item{
+  position:relative; overflow:hidden; background:var(--ink-raised);
+  border:1px solid var(--line);
+  cursor:pointer;
+  transition:border-color .35s var(--ease);
+}
+.art-item:hover{ border-color:var(--line-strong); }
+.art-item img, .art-item video{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1.2s var(--ease), filter .5s var(--ease);
+}
+.art-item:hover img{ transform:scale(1.025); }
+.art-item--featured{
+  grid-row:1 / 3;
+  aspect-ratio:3/4.2;
+}
+.art-item--video{
+  height:100%; min-height:0;
+}
+.art-item--small{
+  height:100%; min-height:0;
+}
+.art-small-row{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(.7rem,1.5vw,1.1rem);
+  min-height:0;
+}
+.art-item__veil{
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(7,9,10,.93) 0%, rgba(7,9,10,.35) 45%, transparent 70%);
+  opacity:0; transition:opacity .45s var(--ease);
+}
+.art-item:hover .art-item__veil{ opacity:1; }
+.art-item__cap{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:1rem 1.1rem; opacity:0; transform:translateY(6px);
+  transition:opacity .45s var(--ease), transform .45s var(--ease);
+}
+.art-item:hover .art-item__cap{ opacity:1; transform:none; }
+.art-item__title{ font-size:.95rem; font-weight:600; margin:0; }
+.art-item__sub{
+  font-size:.72rem; color:#9aa0a6; margin-top:.3rem; line-height:1.5;
+}
+.art-item__no{
+  position:absolute; top:.7rem; left:.8rem; z-index:2;
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.12em;
+  color:var(--bone); mix-blend-mode:difference;
+}
+.art-item__badge{
+  position:absolute; top:.65rem; right:.75rem; z-index:2;
+  display:flex; align-items:center; gap:.35rem;
+  font-family:var(--mono); font-size:.56rem; letter-spacing:.1em;
+  padding:.2rem .5rem; background:rgba(7,9,10,.65); backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+}
+.art-item__badge svg{ width:7px; height:7px; fill:var(--bone); }
+
+/* ═══════════════════════════════════════════════════════════════
+   AIGC视频版块：左右两栏
+   ═══════════════════════════════════════════════════════════════ */
+.aigc-layout{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:clamp(1.8rem,4vw,3.5rem);
+  align-items:center;
+  margin-top:1.5rem;
+}
+@media (max-width:820px){
+  .aigc-layout{ grid-template-columns:1fr; gap:1.8rem; }
+}
+.aigc-text{ max-width:48ch; }
+.aigc-text .band-title{ margin-top:.4rem; }
+.aigc-desc{
+  margin:.9rem 0 0; color:#a8a6a1; font-size:.9rem; line-height:1.85;
+}
+.aigc-cta{
+  display:inline-flex; align-items:center; gap:.5rem;
+  margin-top:1.6rem;
+  padding:.65rem 1.3rem;
+  border:1px solid var(--line-strong);
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent);
+  transition:all .3s var(--ease);
+}
+.aigc-cta:hover{
+  background:var(--accent); color:var(--ink); border-color:var(--accent);
+}
+.aigc-cta svg{ width:12px; height:12px; fill:currentColor; }
+
+.aigc-feature{
+  position:relative; overflow:hidden;
+  border:1px solid var(--line);
+  aspect-ratio:16/9;
+  background:var(--ink-raised);
+  cursor:pointer;
+  transition:border-color .35s var(--ease);
+  display:block;
+}
+.aigc-feature:hover{ border-color:var(--line-strong); }
+.aigc-feature img{
+  width:100%; height:100%; object-fit:cover;
+  filter:brightness(.65) saturate(.9);
+  transition:filter .6s var(--ease), transform 1.2s var(--ease);
+}
+.aigc-feature:hover img{ filter:brightness(.78) saturate(1); transform:scale(1.02); }
+.aigc-feature__play{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:clamp(52px,7vw,72px); height:clamp(52px,7vw,72px);
+  border-radius:50%; border:1.5px solid rgba(232,230,225,.5);
+  background:rgba(7,9,10,.4); backdrop-filter:blur(8px);
+  display:grid; place-items:center;
+  transition:all .35s var(--ease);
+}
+.aigc-feature:hover .aigc-feature__play{
+  border-color:var(--bone); background:rgba(7,9,10,.6);
+  transform:translate(-50%,-50%) scale(1.08);
+}
+.aigc-feature__play svg{ width:clamp(18px,2.4vw,26px); height:auto; fill:var(--bone); margin-left:3px; }
+.aigc-feature__tag{
+  position:absolute; top:.9rem; left:1rem;
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--accent);
+  padding:.25rem .6rem; background:rgba(7,9,10,.55); backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   灯箱
+   ═══════════════════════════════════════════════════════════════ */
+.lb{
+  position:fixed; inset:0; z-index:100; display:none;
+  background:rgba(5,7,8,.97); backdrop-filter:blur(6px);
+}
+.lb.open{ display:grid; grid-template-rows:auto 1fr auto; }
+.lb__top{ display:flex; justify-content:space-between; align-items:center; padding:1rem var(--gut); }
+.lb__stage{
+  display:grid; place-items:center; padding:0 clamp(1rem,5vw,5rem); min-height:0;
+}
+.lb__stage > *{ max-width:100%; max-height:100%; }
+.lb__stage img, .lb__stage video{ max-height:72vh; width:auto; object-fit:contain; }
+.lb__bottom{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap:1.5rem; padding:1rem var(--gut) clamp(1rem,4vw,1.8rem);
+}
+.lb__cap h3{ margin:0; font-size:.92rem; font-weight:500; }
+.lb__cap p{ margin:.2rem 0 0; font-size:.78rem; color:var(--mute); }
+.lb__ctrls{ display:flex; gap:.4rem; }
+.lb__btn{
+  width:40px; height:40px; display:grid; place-items:center;
+  border:1px solid var(--line); transition:background .25s var(--ease), color .25s var(--ease);
+}
+.lb__btn:hover{ background:var(--bone); color:var(--ink); }
+.lb__btn svg{ width:13px; height:13px; stroke:currentColor; stroke-width:1.6; fill:none; }
+.lb__close{ display:flex; align-items:center; gap:.5rem; font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); }
+.lb__close:hover{ color:var(--bone); }
+@media (max-width:640px){
+  .lb__bottom{ flex-direction:column; align-items:stretch; }
+  .lb__ctrls{ justify-content:flex-end; }
+}
+
+/* 页脚 */
+.foot{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;
+  padding:1.5rem var(--gut); max-width:var(--maxw); margin-inline:auto;
+  border-top:1px solid var(--line);
+}
+
+/* 入场动画 */
+.reveal{ opacity:0; transform:translateY(16px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar" id="topbar">
+  <a href="#top" class="brand">何伍泽鑫 <span>／ Portfolio</span></a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#art">美术创作</a>
+    <a href="#aigc">AIGC视频</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ═══════════ 首屏 ═══════════ -->
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow hero__role">2027届硕士 · 大模型自动评测实习生（ToB 图片/视频生成方向）</p>
+      <h1 class="hero__name">何伍泽鑫</h1>
+      <div class="hero__latin"><span>HE WUZEXIN</span></div>
+      <p class="hero__tagline">
+        中国传媒大学沉浸式媒体技术硕士，具备字节跳动 AI 数据运营实习经验，可独立搭建自动化评测基准、编排工作流、完成 BadCase 质量归因，完整覆盖大模型从方案到效果验证的迭代链路。辅以厚涂绘画与 AIGC 视频实践积累，具备视觉审美与质量维度拆解能力，技术能力与视觉感知的复合，精准匹配 ToB 图视频生成模型自动评测岗位需求。
+      </p>
+      <div class="hero__facts">
+        <span class="hero__fact"><span class="meta">坐标</span><b>北京</b></span>
+        <span class="hero__fact"><span class="meta">状态</span><b>2027届，可尽快到岗</b></span>
+        <span class="hero__fact"><span class="meta">邮箱</span><b>1121650284@qq.com</b></span>
+      </div>
+    </div>
+    <a href="assets/resume.pdf" target="_blank" rel="noopener" class="hero__photo-link" aria-label="查看个人简历">
+      <div class="hero__photo-deco"></div>
+      <div class="hero__photo">
+        <img src="assets/portrait.jpg" alt="何伍泽鑫">
+        <span class="hero__photo-tag">Portrait · 2025</span>
+      </div>
+      <span class="hero__photo-hint">点击查看简历 ↗</span>
+    </a>
+  </section>
+
+  <!-- 滚动条：作品速览 -->
+  <div class="strip" aria-label="作品速览">
+    <div class="strip__track" id="stripTrack"></div>
+  </div>
+  <div class="strip__hint">
+    <span class="meta">悬停查看 · 点击放大</span>
+    <span class="scrollcue meta"><i></i> 向下浏览</span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ═══════════ 美术创作 ═══════════ -->
+  <section class="band reveal" id="art">
+    <p class="eyebrow">美术创作</p>
+    <h2 class="band-title">绘画与场景构建</h2>
+    <p style="margin:.7rem 0 0; max-width:52ch; color:#a8a6a1; font-size:.88rem;">
+      长期保持厚涂人像绘画与 UE5 场景渲染的业余练习，积累了对人物结构合理性、光影一致性、空间构图逻辑与色彩氛围统一性的基础审美判断力。这些视觉感知经验，能够帮助我快速识别 AIGC 生成内容中的各类常见缺陷，更精准地拆解 ToB 商用场景下的图像与视频质量评估维度，支撑评测标准的落地设计。
+    </p>
+
+    <div class="art-grid">
+      <!-- 左侧大图：人像厚涂1（紫色裙子） -->
+      <div class="art-item art-item--featured" data-i="0">
+        <span class="art-item__no">01</span>
+        <img src="assets/01.jpg" alt="人像厚涂1" loading="lazy">
+        <div class="art-item__veil"></div>
+        <div class="art-item__cap">
+          <p class="art-item__title">人像厚涂1</p>
+          <p class="art-item__sub">本人具备良好的画面审美能力 · 具有一定的绘画创作基础</p>
+        </div>
+      </div>
+
+      <!-- 右上：UE5视频 -->
+      <div class="art-item art-item--video" data-i="1">
+        <span class="art-item__no">02</span>
+        <span class="art-item__badge"><svg viewBox="0 0 10 10"><path d="M2 0l7 5-7 5z"/></svg>视频</span>
+        <img src="assets/02.jpg" alt="借助UE5构建美学场景" loading="lazy">
+        <div class="art-item__veil"></div>
+        <div class="art-item__cap">
+          <p class="art-item__title">借助UE5构建美学场景</p>
+          <p class="art-item__sub">美学场景构建 · 布光与运镜</p>
+        </div>
+      </div>
+
+      <!-- 右下：两幅小画 -->
+      <div class="art-small-row">
+        <div class="art-item art-item--small" data-i="2">
+          <span class="art-item__no">03</span>
+          <img src="assets/03.jpg" alt="人像厚涂2" loading="lazy">
+          <div class="art-item__veil"></div>
+          <div class="art-item__cap">
+            <p class="art-item__title">人像厚涂2</p>
+            <p class="art-item__sub">本人具备良好的画面审美能力 · 具有一定的绘画创作基础</p>
+          </div>
+        </div>
+        <div class="art-item art-item--small" data-i="3">
+          <span class="art-item__no">04</span>
+          <img src="assets/04.jpg" alt="人像厚涂3" loading="lazy">
+          <div class="art-item__veil"></div>
+          <div class="art-item__cap">
+            <p class="art-item__title">人像厚涂3</p>
+            <p class="art-item__sub">本人具备良好的画面审美能力 · 具有一定的绘画创作基础</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ═══════════ AIGC视频 ═══════════ -->
+  <section class="band reveal" id="aigc">
+    <div class="aigc-layout">
+      <div class="aigc-text">
+        <p class="eyebrow">AIGC视频创作</p>
+        <h2 class="band-title">AIGC 叙事短片生成实践</h2>
+        <p class="aigc-desc">
+          参与小组 AIGC 叙事短片创作，负责提示词迭代调优与生成工作流编排，围绕角色形象统一、场景风格一致、叙事逻辑连贯等目标完成多轮生成调试。在完整的生成-校验-优化闭环中，系统梳理了文生视频的典型质量缺陷，对角色漂移、物体闪烁、时序逻辑断裂等问题形成具象认知，能够更直观地理解 ToB 商用场景的视频质量标准，辅助评估维度拆解与自动化评测流程落地。
+        </p>
+        <a href="https://ttnfvzxvny.feishu.cn/file/SoINbYDBwojZOZxvQwZcei77nah" target="_blank" rel="noopener" class="aigc-cta">
+          <svg viewBox="0 0 10 10"><path d="M2 0l7 5-7 5z"/></svg>
+          在飞书查看完整视频
+        </a>
+      </div>
+      <a class="aigc-feature" href="https://ttnfvzxvny.feishu.cn/file/SoINbYDBwojZOZxvQwZcei77nah" target="_blank" rel="noopener" aria-label="在飞书查看AIGC视频作品">
+        <span class="aigc-feature__tag">AIGC · Narrative Short</span>
+        <img src="assets/05.png" alt="AIGC视频作品">
+        <div class="aigc-feature__play">
+          <svg viewBox="0 0 10 10"><path d="M2 0l7 5-7 5z"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="meta">© 2026 何伍泽鑫 · HE WUZEXIN</span>
+  <span class="meta">Built with care · <a href="#top">回到顶部</a></span>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="作品查看器">
+  <div class="lb__top">
+    <span class="meta" id="lbCount"></span>
+    <button class="lb__close" id="lbClose">关闭 ESC</button>
+  </div>
+  <div class="lb__stage" id="lbStage"></div>
+  <div class="lb__bottom">
+    <div class="lb__cap">
+      <h3 id="lbTitle"></h3>
+      <p class="meta" id="lbMeta"></p>
+    </div>
+    <div class="lb__ctrls">
+      <button class="lb__btn" id="lbPrev" aria-label="上一件"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="lb__btn" id="lbNext" aria-label="下一件"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   作品数据
+   ═══════════════════════════════════════════════════════════════ */
+const WORKS = [
+  { type:"image", title:"人像厚涂1", meta:"本人具备良好的画面审美能力 · 具有一定的绘画创作基础", src:"assets/01.jpg", ratio:"3/4" },
+  { type:"video", title:"借助UE5构建美学场景", meta:"美学场景构建 · 布光与运镜", src:"assets/ue5.mp4", poster:"assets/02.jpg", ratio:"16/9" },
+  { type:"image", title:"人像厚涂2", meta:"本人具备良好的画面审美能力 · 具有一定的绘画创作基础", src:"assets/03.jpg", ratio:"3/4" },
+  { type:"image", title:"人像厚涂3", meta:"本人具备良好的画面审美能力 · 具有一定的绘画创作基础", src:"assets/04.jpg", ratio:"3/4" },
+  { type:"image", title:"AIGC叙事短片实践", meta:"点击跳转飞书查看完整视频 · Prompt迭代 · Workflow编排", src:"assets/05.png", ratio:"16/9", external:"https://ttnfvzxvny.feishu.cn/file/SoINbYDBwojZOZxvQwZcei77nah" }
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   逻辑
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  const $  = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
+  const pad = n => String(n).padStart(2,'0');
+
+  function thumbOf(item){
+    if(item.type === 'video') return item.poster || '';
+    return item.src || '';
+  }
+
+  /* 滚动条 */
+  const stripHTML = (dup) => WORKS.map((w,i)=>
+    `<button class="strip__frame" data-i="${i}" ${dup?'tabindex="-1" aria-hidden="true"':`aria-label="查看 ${esc(w.title)}"`}>
+       <span class="strip__no">${pad(i+1)}</span>
+       <img src="${thumbOf(w)}" alt="" loading="lazy">
+     </button>`).join('');
+  $('#stripTrack').innerHTML = stripHTML(false) + stripHTML(true);
+
+  /* 灯箱 */
+  const lb = $('#lb'), stage = $('#lbStage');
+  let cur = 0, opener = null;
+  const visible = WORKS.map((_,i)=>i);
+
+  function render(i){
+    const w = WORKS[i]; if(!w) return;
+    cur = i;
+    stage.innerHTML = '';
+    let node;
+    if(w.type === 'video' && w.src){
+      node = document.createElement('video');
+      node.src = w.src; node.controls = true; node.autoplay = true;
+      node.playsInline = true; node.preload = 'metadata';
+      if(w.poster) node.poster = w.poster;
+    } else {
+      node = new Image();
+      node.src = w.src || w.poster || '';
+      node.alt = w.title;
+    }
+    stage.appendChild(node);
+    $('#lbTitle').textContent = w.title;
+    $('#lbMeta').textContent  = w.meta || '';
+    const pos = visible.indexOf(i);
+    $('#lbCount').textContent = `${pad(pos+1)} / ${pad(visible.length)}`;
+  }
+  function step(d){
+    const pos = visible.indexOf(cur);
+    render(visible[(pos + d + visible.length) % visible.length]);
+  }
+  function open(i, from){
+    opener = from || null;
+    lb.classList.add('open'); document.body.classList.add('is-locked');
+    render(i); $('#lbClose').focus();
+  }
+  function close(){
+    lb.classList.remove('open'); document.body.classList.remove('is-locked');
+    stage.innerHTML = '';
+    if(opener) opener.focus();
+  }
+
+  document.addEventListener('click', e=>{
+    const item = e.target.closest('[data-i]');
+    if(item && !item.closest('.hero__photo-link')){
+      const w = WORKS[+item.dataset.i];
+      if(w && w.external){ window.open(w.external, '_blank', 'noopener'); return; }
+      open(+item.dataset.i, item);
+    }
+  });
+
+  $('#lbClose').addEventListener('click', close);
+  $('#lbPrev').addEventListener('click', ()=>step(-1));
+  $('#lbNext').addEventListener('click', ()=>step(1));
+  lb.addEventListener('click', e=>{ if(e.target === lb || e.target === stage) close(); });
+  document.addEventListener('keydown', e=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft') step(-1);
+    if(e.key === 'ArrowRight') step(1);
+  });
+  let tx = 0;
+  stage.addEventListener('touchstart', e=>{ tx = e.changedTouches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', e=>{
+    const d = e.changedTouches[0].clientX - tx;
+    if(Math.abs(d) > 50) step(d < 0 ? 1 : -1);
+  }, {passive:true});
+
+  /* 滚动状态 */
+  const bar = $('#topbar');
+  addEventListener('scroll', ()=> bar.classList.toggle('stuck', scrollY > 24), {passive:true});
+
+  const io = new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.06});
+  $$('.reveal').forEach(el=>io.observe(el));
+
+  const navLinks = $$('.nav a');
+  const spy = new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(!en.isIntersecting) return;
+      navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+en.target.id));
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  ['art','aigc'].forEach(id=>{ const el = document.getElementById(id); if(el) spy.observe(el); });
+})();
+</script>
+</body>
+</html>
